@@ -108,8 +108,10 @@ resource "aws_network_interface" "test-ni" {
 
 # Attaching an elastic IP to the network interface
 resource "aws_eip" "test-eip" {
-    network_interface = aws_network_interface.test-ni.id
-    associate_with_private_ip = "10.0.1.10"
+  network_interface         = aws_network_interface.test-ni.id
+  associate_with_private_ip = "10.0.1.10"
+
+  depends_on = [aws_instance.test-instance]
 }
 
 # Creating an Ubuntu EC2 instance
